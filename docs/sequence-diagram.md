@@ -3,6 +3,9 @@
 GitHub renders these Mermaid diagrams. Names match the deployed resources
 (`gilfest3c7dab`, `gilfe-func-3c7dab`, `gilfe-kv-3c7dab`, `gilfe-ai-3c7dab`).
 
+Zoomable SVG versions (open in a browser, Ctrl + mouse wheel to zoom):
+[upload to end](images/sequence-upload-to-end.svg) · [deployment](images/sequence-deployment.svg)
+
 ## 1. A file from upload to the end
 
 ```mermaid
