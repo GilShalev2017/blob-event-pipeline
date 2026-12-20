@@ -153,6 +153,21 @@ samples/                    blob-created-event.json
 ai-sessions/                AI conversations used for this task
 ```
 
+## Proof it works (deployed run, 20 Dec 2026)
+
+`scripts/test.ps1` uploaded 5 files. Results:
+
+| | |
+|---|---|
+| Poison queue | the `fail-demo` message, with name, size, type, upload time and signature |
+| Failures (KQL) | `empty-*.txt` "Empty file", `tool-*.exe` "File type '.exe' is not allowed", `fail-demo-*.txt` "Moved to poison queue after 5 attempts" |
+| Alert | e-mail received from Azure Monitor |
+
+![KQL summary](docs/images/kql-summary.png)
+![KQL failed files](docs/images/kql-failed-files.png)
+![Alert e-mail](docs/images/alert-email.png)
+
 ## AI sessions
 
-See [`ai-sessions/`](ai-sessions/README.md).
+Claude conversation: https://claude.ai/share/25667981-ba0d-4757-abca-5dc1933a58bd
+(details in [`ai-sessions/`](ai-sessions/README.md)).
