@@ -1,0 +1,6 @@
+// Outcomes per 15 minutes - pick "Chart" in the Logs blade for a stacked column chart.
+customEvents
+| where timestamp > ago(24h)
+| where name in ("FileQueued", "FileProcessed", "FileRejected", "FileFailed")
+| summarize Files = dcount(tostring(customDimensions.EventId)) by Outcome = name, bin(timestamp, 15m)
+| render columnchart with (kind = stacked)

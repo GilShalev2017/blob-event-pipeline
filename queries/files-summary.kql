@@ -1,0 +1,13 @@
+// Requirement 6 - how many files were processed and how many failed (last 24 h).
+// Run in Application Insights > Logs. Counts distinct events: Event Grid / queue retries can
+// record the same file more than once.
+customEvents
+| where timestamp > ago(24h)
+| where name in ("FileQueued", "FileProcessed", "FileRejected", "FileFailed")
+| extend EventId = tostring(customDimensions.EventId)
+| summarize
+    Queued    = dcountif(EventId, name == "FileQueued"),     // intake OK -> message on file-events
+    Processed = dcountif(EventId, name == "FileProcessed"),  // bonus consumer finished
+    Rejected  = dcountif(EventId, name == "FileRejected"),   // broke a rule (empty / too big / blocked type)
+    Failed    = dcountif(EventId, name == "FileFailed")      // error; Stage = Intake | Process (poison)
+| extend TotalFailed = Rejected + Failed

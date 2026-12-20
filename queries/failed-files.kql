@@ -1,0 +1,14 @@
+// Requirement 6 - which files failed, where and why (last 24 h).
+customEvents
+| where timestamp > ago(24h)
+| where name in ("FileRejected", "FileFailed")
+| extend
+    FileName = tostring(customDimensions.FileName),
+    BlobName = tostring(customDimensions.BlobName),
+    SizeBytes = tolong(customDimensions.SizeBytes),
+    Stage = iff(name == "FileRejected", "Intake (rejected)", tostring(customDimensions.Stage)),
+    Reason = tostring(customDimensions.Reason),
+    EventId = tostring(customDimensions.EventId)
+| summarize arg_max(timestamp, Reason), Attempts = count() by FileName, BlobName, SizeBytes, Stage, EventId
+| project LastSeen = timestamp, FileName, BlobName, SizeBytes, Stage, Reason, Attempts
+| order by LastSeen desc

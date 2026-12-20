@@ -1,0 +1,75 @@
+# CI/CD: build + test on every push/PR; deploy the Function on push to main.
+# Login is OIDC to a user-assigned managed identity (created by infra/main.bicep) - no secrets in GitHub.
+# Repository VARIABLES (not secrets) needed: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID,
+# AZURE_RESOURCE_GROUP, AZURE_FUNCTIONAPP_NAME (scripts/deploy.ps1 -GitHubRepo sets them).
+name: Function CI/CD
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'src/**', 'tests/**', 'samples/**', '.github/workflows/deploy-function.yml' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # OIDC token for azure/login
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test
+        run: dotnet test BlobEventPipeline.slnx -c Release
+
+      - name: Publish
+        run: |
+          dotnet publish src/FileEvents.Functions -c Release -o publish
+          cd publish && zip -qr ../function.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: function
+          path: function.zip
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && vars.AZURE_FUNCTIONAPP_NAME != ''
+    runs-on: ubuntu-latest
+    # No "environment:" here: it would change the OIDC subject to repo:...:environment:<name>, and the
+    # federated credential trusts repo:<owner>/<repo>:ref:refs/heads/main.
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: function
+
+      - name: Azure login (OIDC, managed identity)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      # Azure CLI zip deploy (supports Flex Consumption); avoids depending on Azure/functions-action.
+      - name: Deploy to Flex Consumption
+        run: |
+          az functionapp deployment source config-zip \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --name "${{ vars.AZURE_FUNCTIONAPP_NAME }}" \
+            --src function.zip
+
+      - name: Smoke check - functions are indexed
+        run: |
+          for i in $(seq 1 18); do
+            names=$(az functionapp function list -g "${{ vars.AZURE_RESOURCE_GROUP }}" -n "${{ vars.AZURE_FUNCTIONAPP_NAME }}" --query "[].name" -o tsv)
+            echo "$names" | grep -q OnBlobCreated && { echo "$names"; exit 0; }
+            sleep 10
+          done
+          echo "OnBlobCreated not found after deploy" && exit 1

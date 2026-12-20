@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FileEvents.Functions/FileEvents.Functions.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FileEvents.Functions.Tests/FileEvents.Functions.Tests.csproj" />
+  </Folder>
+</Solution>

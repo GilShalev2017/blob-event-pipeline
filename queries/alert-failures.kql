@@ -1,0 +1,3 @@
+customEvents
+| where name in ("FileRejected", "FileFailed")
+| project timestamp, name, FileName = tostring(customDimensions.FileName), Reason = tostring(customDimensions.Reason)

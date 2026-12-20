@@ -1,0 +1,16 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+publish/
+*.zip
+TestResults/
+
+# Local function settings may hold a local dev key: never commit. Copy from local.settings.example.json.
+local.settings.json
+.azurite/
+__azurite_db*
+__blobstorage__/
+__queuestorage__/

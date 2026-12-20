@@ -1,0 +1,6 @@
+// Function invocations that failed at the host level (includes errors before our telemetry ran).
+requests
+| where timestamp > ago(24h)
+| where success == false
+| summarize Failures = count(), LastSeen = max(timestamp) by Function = operation_Name, resultCode
+| order by LastSeen desc

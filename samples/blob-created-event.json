@@ -1,0 +1,21 @@
+{
+  "id": "6f3a9c2e-0000-4000-8000-000000000001",
+  "topic": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-interview-gil-20261220/providers/Microsoft.Storage/storageAccounts/example",
+  "subject": "/blobServices/default/containers/uploads/blobs/reports/q1-sales.csv",
+  "eventType": "Microsoft.Storage.BlobCreated",
+  "eventTime": "2026-12-20T11:00:00.0000000Z",
+  "data": {
+    "api": "PutBlob",
+    "clientRequestId": "00000000-0000-0000-0000-000000000000",
+    "requestId": "00000000-0000-0000-0000-000000000000",
+    "eTag": "0x8DDEXAMPLE",
+    "contentType": "text/csv",
+    "contentLength": 2048,
+    "blobType": "BlockBlob",
+    "url": "http://127.0.0.1:10000/devstoreaccount1/uploads/reports/q1-sales.csv",
+    "sequencer": "0000000000000000000000000000000000000000000000000",
+    "storageDiagnostics": { "batchId": "00000000-0000-0000-0000-000000000000" }
+  },
+  "dataVersion": "",
+  "metadataVersion": "1"
+}
