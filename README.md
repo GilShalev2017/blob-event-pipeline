@@ -43,6 +43,8 @@ Region: **North Europe** · Resource group: `rg-interview-gil-20261220` · .NET 
 **Bonus path:** `ProcessFileMessage` consumes the queue, verifies the signature, computes SHA-256 + line count.
 Failures retry 5 times and land in **`file-events-poison`**.
 
+**More:** [sequence diagrams](docs/sequence-diagram.md) (upload → end, and deployment) · [glossary of the services](docs/glossary.md)
+
 ## 2. How each component is set up
 
 Everything is in `infra/` and deployed by `scripts/deploy.ps1` in three stages (Azure requires the function to
