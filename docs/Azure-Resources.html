@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Azure-Resources</title>
+  <style>
+  @import url("https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.9.0-alpha2/katex.min.css");
+
+  body {
+    font-family: Georgia, Cambria, serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #373D49;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 600;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+  }
+  h1 { font-size: 2em; }
+  h2 { font-size: 1.5em; }
+  h3 { font-size: 1.25em; }
+  a { color: #35D7BB; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: "Ubuntu Mono", Monaco, monospace;
+    background: #F5F7FA;
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+  }
+  pre {
+    background: #F5F7FA;
+    padding: 1em;
+    border-radius: 3px;
+    overflow-x: auto;
+  }
+  .hljs {
+    display: block;
+    overflow-x: auto;
+    padding: 0;
+    color: #333;
+  }
+  pre code { background: none; padding: 0; }
+  blockquote {
+    border-left: 3px solid #A0AABF;
+    padding-left: 1em;
+    margin-left: 0;
+    font-style: italic;
+    color: #666;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  th, td {
+    border: 1px solid #E8E8E8;
+    padding: 0.5em;
+    text-align: left;
+  }
+  th {
+    background: #F5F7FA;
+    font-weight: 600;
+  }
+  #preview .table {
+    width: auto;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+</style>
+</head>
+<body id="preview">
+<h1 class="code-line has-line-data" data-line-start="0" data-line-end="1"><a id="My_Azure_resources_and_how_to_look_inside_private_not_in_the_repo_0"></a>My Azure resources and how to look inside (private, not in the repo)</h1>
+<p class="has-line-data" data-line-start="2" data-line-end="4">Tenant <code>50429715-8933-44e6-8c57-4c496ecc368a</code> · Subscription <code>7d254af8-f4c8-40a3-a22b-31aaa5a5c949</code> ·<br />
+Resource group <code>rg-interview-gil-20261220</code> · North Europe</p>
+<p class="has-line-data" data-line-start="5" data-line-end="7">Links open the resource’s page in the portal, in the interview tenant. If a link opens the wrong directory,<br />
+switch directory first (top-right avatar → Switch directory → Default Directory (matritzapgmail)).</p>
+<table class="table table-striped table-bordered">
+<thead>
+<tr>
+<th>Resource</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resource group (everything)</td>
+<td><a href="https://portal.azure.com/#@50429715-8933-44e6-8c57-4c496ecc368a/resource/subscriptions/7d254af8-f4c8-40a3-a22b-31aaa5a5c949/resourceGroups/rg-interview-gil-20261220/overview">rg-interview-gil-20261220</a></td>
+</tr>
+<tr>
+<td>Storage account</td>
+<td><a href="https://portal.azure.com/#@50429715-8933-44e6-8c57-4c496ecc368a/resource/subscriptions/7d254af8-f4c8-40a3-a22b-31aaa5a5c949/resourceGroups/rg-interview-gil-20261220/providers/Microsoft.Storage/storageAccounts/gilfest3c7dab/overview">gilfest3c7dab</a></td>
+</tr>
+<tr>
+<td>Function App (Flex)</td>
+<td><a href="https://portal.azure.com/#@50429715-8933-44e6-8c57-4c496ecc368a/resource/subscriptions/7d254af8-f4c8-40a3-a22b-31aaa5a5c949/resourceGroups/rg-interview-gil-20261220/providers/Microsoft.Web/sites/gilfe-func-3c7dab/overview">gilfe-func-3c7dab</a></td>
+</tr>
+<tr>
+<td>Flex plan</td>
+<td><a href="https://portal.azure.com/#@50429715-8933-44e6-8c57-4c496ecc368a/resource/subscriptions/7d254af8-f4c8-40a3-a22b-31aaa5a5c949/resourceGroups/rg-interview-gil-20261220/providers/Microsoft.Web/serverfarms/gilfe-plan-3c7dab/overview">gilfe-plan-3c7dab</a></td>
+</tr>
+<tr>
+<td>Event Grid system topic</td>
+<td><a href="https://portal.azure.com/#@50429715-8933-44e6-8c57-4c496ecc368a/resource/subscriptions/7d254af8-f4c8-40a3-a22b-31aaa5a5c949/resourceGroups/rg-interview-gil-20261220/providers/Microsoft.EventGrid/systemTopics/gilfest3c7dab-events/overview">gilfest3c7dab-events</a></td>
+</tr>
+<tr>
+<td>Key Vault</td>
+<td><a href="https://portal.azure.com/#@50429715-8933-44e6-8c57-4c496ecc368a/resource/subscriptions/7d254af8-f4c8-40a3-a22b-31aaa5a5c949/resourceGroups/rg-interview-gil-20261220/providers/Microsoft.KeyVault/vaults/gilfe-kv-3c7dab/overview">gilfe-kv-3c7dab</a></td>
+</tr>
+<tr>
+<td>Application Insights</td>
+<td><a href="https://portal.azure.com/#@50429715-8933-44e6-8c57-4c496ecc368a/resource/subscriptions/7d254af8-f4c8-40a3-a22b-31aaa5a5c949/resourceGroups/rg-interview-gil-20261220/providers/Microsoft.Insights/components/gilfe-ai-3c7dab/overview">gilfe-ai-3c7dab</a></td>
+</tr>
+<tr>
+<td>Log Analytics workspace</td>
+<td><a href="https://portal.azure.com/#@50429715-8933-44e6-8c57-4c496ecc368a/resource/subscriptions/7d254af8-f4c8-40a3-a22b-31aaa5a5c949/resourceGroups/rg-interview-gil-20261220/providers/Microsoft.OperationalInsights/workspaces/gilfe-logs-3c7dab/overview">gilfe-logs-3c7dab</a></td>
+</tr>
+<tr>
+<td>Alert rule</td>
+<td><a href="https://portal.azure.com/#@50429715-8933-44e6-8c57-4c496ecc368a/resource/subscriptions/7d254af8-f4c8-40a3-a22b-31aaa5a5c949/resourceGroups/rg-interview-gil-20261220/providers/Microsoft.Insights/scheduledQueryRules/gilfe-file-failures/overview">gilfe-file-failures</a></td>
+</tr>
+<tr>
+<td>Action group</td>
+<td><a href="https://portal.azure.com/#@50429715-8933-44e6-8c57-4c496ecc368a/resource/subscriptions/7d254af8-f4c8-40a3-a22b-31aaa5a5c949/resourceGroups/rg-interview-gil-20261220/providers/Microsoft.Insights/actionGroups/gilfe-failures-ag/overview">gilfe-failures-ag</a></td>
+</tr>
+<tr>
+<td>GitHub deployer identity</td>
+<td><a href="https://portal.azure.com/#@50429715-8933-44e6-8c57-4c496ecc368a/resource/subscriptions/7d254af8-f4c8-40a3-a22b-31aaa5a5c949/resourceGroups/rg-interview-gil-20261220/providers/Microsoft.ManagedIdentity/userAssignedIdentities/gilfe-github-deployer/overview">gilfe-github-deployer</a></td>
+</tr>
+<tr>
+<td>GitHub repo / Actions</td>
+<td><a href="https://github.com/GilShalev2017/blob-event-pipeline">blob-event-pipeline</a> · <a href="https://github.com/GilShalev2017/blob-event-pipeline/actions">Actions</a></td>
+</tr>
+</tbody>
+</table>
+<h2 class="code-line has-line-data" data-line-start="23" data-line-end="24"><a id="How_to_look_inside_each_one_23"></a>How to look inside each one</h2>
+<h3 class="code-line has-line-data" data-line-start="25" data-line-end="26"><a id="Storage_account_gilfest3c7dab_25"></a>Storage account <code>gilfest3c7dab</code></h3>
+<ul>
+<li class="has-line-data" data-line-start="26" data-line-end="28"><strong>Storage browser</strong> (left menu) → <strong>Blob containers</strong> → <code>uploads/test/...</code> = uploaded files ·<br />
+<code>eventgrid-deadletter</code> = events Event Grid gave up on · <code>function-deployments</code> = the Function’s code package.</li>
+<li class="has-line-data" data-line-start="28" data-line-end="30"><strong>Storage browser → Queues</strong> → <code>file-events</code> (normally empty: the consumer drains it) and<br />
+<code>file-events-poison</code> (the failed <code>fail-demo</code> message). Click a message to see the JSON.</li>
+<li class="has-line-data" data-line-start="30" data-line-end="31"><strong>Events</strong> (left menu) → the Event Grid subscription seen from the storage side.</li>
+<li class="has-line-data" data-line-start="31" data-line-end="33">CLI: <code>az storage message peek -q file-events-poison --account-name gilfest3c7dab --num-messages 10</code></li>
+</ul>
+<h3 class="code-line has-line-data" data-line-start="33" data-line-end="34"><a id="Function_App_gilfefunc3c7dab_33"></a>Function App <code>gilfe-func-3c7dab</code></h3>
+<ul>
+<li class="has-line-data" data-line-start="34" data-line-end="36"><strong>Overview → Functions tab</strong>: <code>OnBlobCreated</code> and <code>ProcessFileMessage</code>. Open one → <strong>Invocations</strong> / <strong>Monitor</strong><br />
+for recent runs, or <strong>Logs</strong> for live logs.</li>
+<li class="has-line-data" data-line-start="36" data-line-end="37"><strong>Settings → Environment variables</strong>: show that there is no secret, only <code>KeyVault__Uri</code> and <code>ExternalApi__SecretName</code>.</li>
+<li class="has-line-data" data-line-start="37" data-line-end="38"><strong>Settings → Identity</strong>: system-assigned identity on → <strong>Azure role assignments</strong> shows its 3 roles.</li>
+<li class="has-line-data" data-line-start="38" data-line-end="39"><strong>Deployment → Deployment Center</strong> / Overview: deployments from the CLI and GitHub.</li>
+<li class="has-line-data" data-line-start="39" data-line-end="41">To show messages waiting in <code>file-events</code>: Functions → <code>ProcessFileMessage</code> → <strong>Disable</strong>, upload a file,<br />
+look at the queue, then <strong>Enable</strong>.</li>
+<li class="has-line-data" data-line-start="41" data-line-end="43">CLI: <code>az functionapp function list -g rg-interview-gil-20261220 -n gilfe-func-3c7dab --query "[].name" -o tsv</code></li>
+</ul>
+<h3 class="code-line has-line-data" data-line-start="43" data-line-end="44"><a id="Event_Grid_system_topic_gilfest3c7dabevents_43"></a>Event Grid system topic <code>gilfest3c7dab-events</code></h3>
+<ul>
+<li class="has-line-data" data-line-start="44" data-line-end="46"><strong>Event Subscriptions</strong> → <code>uploads-to-function</code> → <strong>Filters</strong> (BlobCreated, <code>uploads/</code>, <code>data.api</code>),<br />
+<strong>Additional features</strong> (retry policy 10 / 1440 min, dead-letter container, identity).</li>
+<li class="has-line-data" data-line-start="46" data-line-end="48"><strong>Metrics</strong>: Published / Delivered / Failed / Dead-lettered events, the best proof of delivery.</li>
+</ul>
+<h3 class="code-line has-line-data" data-line-start="48" data-line-end="49"><a id="Key_Vault_gilfekv3c7dab_48"></a>Key Vault <code>gilfe-kv-3c7dab</code></h3>
+<ul>
+<li class="has-line-data" data-line-start="49" data-line-end="52"><strong>Objects → Secrets</strong>: <code>ExternalApiKey</code>. As a guest without data-plane rights you’ll probably see <em>“You are<br />
+unauthorized to view these contents”</em>. That’s expected and fine to show: even the deployer can’t read it, only<br />
+the Function’s identity can.</li>
+<li class="has-line-data" data-line-start="52" data-line-end="53"><strong>Access control (IAM) → Role assignments</strong>: the Function identity has <em>Key Vault Secrets User</em>.</li>
+<li class="has-line-data" data-line-start="53" data-line-end="55">CLI (metadata only, through ARM): <code>az resource show --ids /subscriptions/7d254af8-f4c8-40a3-a22b-31aaa5a5c949/resourceGroups/rg-interview-gil-20261220/providers/Microsoft.KeyVault/vaults/gilfe-kv-3c7dab/secrets/ExternalApiKey --query "{name:name, created:properties.attributes.created}"</code></li>
+</ul>
+<h3 class="code-line has-line-data" data-line-start="55" data-line-end="56"><a id="Application_Insights_gilfeai3c7dab_55"></a>Application Insights <code>gilfe-ai-3c7dab</code></h3>
+<ul>
+<li class="has-line-data" data-line-start="56" data-line-end="57"><strong>Monitoring → Logs</strong>: paste the queries from <code>queries/</code> (one at a time). <code>files-timeline.kql</code> → <strong>Chart</strong> tab.</li>
+<li class="has-line-data" data-line-start="57" data-line-end="59"><strong>Investigate → Transaction search</strong>: filter Event types = Custom event → each <code>FileQueued</code> / <code>FileRejected</code> /<br />
+<code>FileFailed</code> / <code>FileProcessed</code> with its properties.</li>
+<li class="has-line-data" data-line-start="59" data-line-end="60"><strong>Investigate → Failures</strong>: failed invocations (the 5 <code>fail-demo</code> attempts).</li>
+<li class="has-line-data" data-line-start="60" data-line-end="61"><strong>Investigate → Live metrics</strong>: upload a file and watch requests arrive live.</li>
+<li class="has-line-data" data-line-start="61" data-line-end="63"><strong>Investigate → Application map</strong>: Function → Storage / Key Vault dependencies.</li>
+</ul>
+<h3 class="code-line has-line-data" data-line-start="63" data-line-end="64"><a id="Alert_rule_gilfefilefailures_and_action_group_gilfefailuresag_63"></a>Alert rule <code>gilfe-file-failures</code> and action group <code>gilfe-failures-ag</code></h3>
+<ul>
+<li class="has-line-data" data-line-start="64" data-line-end="65">Alert rule → <strong>Condition</strong>: the KQL, 5 min window, threshold &gt; 0. <strong>Actions</strong> → the action group.</li>
+<li class="has-line-data" data-line-start="65" data-line-end="66"><strong>Monitor → Alerts</strong> (or App Insights → Alerts): the fired alert from the test, with time and state.</li>
+<li class="has-line-data" data-line-start="66" data-line-end="68">Action group → <strong>Notifications</strong>: the e-mail receiver. <strong>Test action group</strong> sends a test e-mail.</li>
+</ul>
+<h3 class="code-line has-line-data" data-line-start="68" data-line-end="69"><a id="GitHub_deployer_gilfegithubdeployer_68"></a>GitHub deployer <code>gilfe-github-deployer</code></h3>
+<ul>
+<li class="has-line-data" data-line-start="69" data-line-end="71"><strong>Settings → Federated credentials</strong>: issuer <code>token.actions.githubusercontent.com</code>, subject<br />
+<code>repo:GilShalev2017/blob-event-pipeline:ref:refs/heads/main</code>.</li>
+<li class="has-line-data" data-line-start="71" data-line-end="73"><strong>Azure role assignments</strong>: <em>Website Contributor</em> on the resource group.</li>
+</ul>
+<h3 class="code-line has-line-data" data-line-start="73" data-line-end="74"><a id="Everything_at_once_CLI_73"></a>Everything at once (CLI)</h3>
+<pre><code class="has-line-data language-powershell" data-line-start="75" data-line-end="77">az resource list <span class="hljs-literal">-g</span> rg<span class="hljs-literal">-interview-gil-20261220</span> <span class="hljs-literal">--query</span> <span class="hljs-string">"[].{name:name, type:type}"</span> <span class="hljs-literal">-o</span> table
+</code></pre>
+
+</body>
+</html>
